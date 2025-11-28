@@ -7,6 +7,7 @@ import { AddProvider } from './add-provider/add-provider';
 import { UpdateProvider } from './update-provider/update-provider';
 import { ListArticles } from './list-articles/list-articles';
 import { AddArticle } from './add-article/add-article';
+import {UpdateArticle} from './update-article/update-article';
 
 const routes: Routes = [
   {
@@ -20,6 +21,10 @@ const routes: Routes = [
   {
     path:"updateProvider/:id",
     component:UpdateProvider
+  },
+  {
+    path:"updateArticle/:id",
+    component:UpdateArticle
   },
   {
     path:"home",

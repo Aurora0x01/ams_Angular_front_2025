@@ -19,6 +19,7 @@ import { FormsModule } from '@angular/forms';
 import { UpdateProvider } from './update-provider/update-provider';
 import { ListArticles } from './list-articles/list-articles';
 import { AddArticle } from './add-article/add-article';
+import { UpdateArticle } from './update-article/update-article';
 
 @NgModule({
   declarations: [
@@ -36,7 +37,9 @@ import { AddArticle } from './add-article/add-article';
     AddProvider,
     UpdateProvider,
     ListArticles,
-    AddArticle
+    AddArticle,
+
+    UpdateArticle
   ],
   imports: [
     BrowserModule,

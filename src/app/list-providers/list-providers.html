@@ -1,10 +1,13 @@
-<h1 align="center">Liste des Providers</h1>
+<div class="providers-container">
+  <h1 class="page-title">Liste des Providers</h1>
 
-<button class="btn btn-success" (click)="navigateAddProvider()">Ajouter</button>
-<br/>
+  <button class="btn btn-success add-btn" (click)="navigateAddProvider()">Ajouter</button>
 
-<ng-container *ngIf="providers| async as providers">
-  <table align="center" *ngIf="providers.length > 0; else noProviders" border="2" align="center" class="table">
+  <br/>
+
+  <ng-container *ngIf="providers| async as providers">
+    <table *ngIf="providers.length > 0; else noProviders" class="providers-table">
+      <thead>
       <tr>
         <th>ID</th>
         <th>Name</th>
@@ -13,20 +16,25 @@
         <th>Supprimer</th>
         <th>Mise à jour</th>
       </tr>
-    <tbody>
+      </thead>
+      <tbody>
       <tr *ngFor="let provider of providers">
         <td>{{ provider.id}}</td>
         <td>{{ provider.name}}</td>
         <td>{{ provider.email}}</td>
         <td>{{ provider.address}}</td>
-        <td><a class="btn btn-danger" (click)="deleteProvider(provider.id)">Delete</a></td>
-         <td><a class="btn btn-warning" (click)="updateProvider(provider.id)">Update</a></td>
+        <td>
+          <button class="btn btn-danger action-btn" (click)="deleteProvider(provider.id)">Delete</button>
+        </td>
+        <td>
+          <button class="btn btn-warning action-btn" (click)="updateProvider(provider.id)">Update</button>
+        </td>
       </tr>
-    </tbody>
-  </table>
-</ng-container>
+      </tbody>
+    </table>
+  </ng-container>
 
-<!-- Message si aucun fournisseur trouvé -->
-<ng-template #noProviders>
-  <p style="text-align: center;">Aucun provider trouvé.</p>
-</ng-template>
+  <ng-template #noProviders>
+    <p class="no-providers">Aucun provider trouvé.</p>
+  </ng-template>
+</div>

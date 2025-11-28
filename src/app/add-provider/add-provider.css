@@ -1,0 +1,122 @@
+/* Provider form container */
+.provider-form-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Form title */
+.provider-form-title {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  font-size: 1.8rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #27ae60;
+}
+
+/* Form styling */
+.provider-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Form groups */
+.provider-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Labels */
+.provider-form-label {
+  font-weight: 500;
+  color: #34495e;
+  margin-bottom: 0.25rem;
+}
+
+/* Input controls */
+.provider-form-control {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #f8f9fa;
+  width: 100%;
+}
+
+.provider-form-control:focus {
+  outline: none;
+  border-color: #27ae60;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+}
+
+.provider-form-control::placeholder {
+  color: #95a5a6;
+  opacity: 0.7;
+}
+
+/* Submit button */
+.provider-submit-btn {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #27ae60, #219a52);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.provider-submit-btn:hover {
+  background: linear-gradient(135deg, #219a52, #27ae60);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+}
+
+.provider-submit-btn:active {
+  transform: translateY(0);
+}
+
+.provider-submit-btn:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Form validation styles */
+.provider-form-control.ng-invalid.ng-touched {
+  border-color: #e74c3c;
+}
+
+.provider-form-control.ng-valid.ng-touched {
+  border-color: #27ae60;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .provider-form-container {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+
+  .provider-form-title {
+    font-size: 1.5rem;
+  }
+
+  .provider-form-control {
+    padding: 0.65rem 0.85rem;
+  }
+}

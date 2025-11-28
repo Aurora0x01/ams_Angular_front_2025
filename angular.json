@@ -67,6 +67,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.json"  // ADD THIS LINE
+          },
           "configurations": {
             "production": {
               "buildTarget": "ams:build:production"

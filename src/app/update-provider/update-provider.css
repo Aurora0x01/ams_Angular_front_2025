@@ -1,0 +1,132 @@
+/* Update provider form container */
+.update-provider-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Form title */
+.update-provider-title {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  font-size: 1.8rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f39c12;
+}
+
+/* Form styling */
+.update-provider-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Form groups */
+.update-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Labels */
+.update-form-label {
+  font-weight: 500;
+  color: #34495e;
+  margin-bottom: 0.25rem;
+}
+
+/* Input controls */
+.update-form-control {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #f8f9fa;
+  width: 100%;
+}
+
+.update-form-control:focus {
+  outline: none;
+  border-color: #f39c12;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.1);
+}
+
+/* Disabled input styling */
+.update-form-control:disabled {
+  background-color: #ecf0f1;
+  color: #7f8c8d;
+  border-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+/* Update button */
+.update-provider-btn {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.update-provider-btn:hover {
+  background: linear-gradient(135deg, #e67e22, #f39c12);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+}
+
+.update-provider-btn:active {
+  transform: translateY(0);
+}
+
+.update-provider-btn:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading state */
+.update-provider-loading {
+  text-align: center;
+  padding: 2rem;
+  color: #7f8c8d;
+}
+
+/* Success state styling */
+.update-form-control.ng-valid {
+  border-color: #27ae60;
+}
+
+.update-form-control.ng-invalid.ng-touched {
+  border-color: #e74c3c;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .update-provider-container {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+
+  .update-provider-title {
+    font-size: 1.5rem;
+  }
+
+  .update-form-control {
+    padding: 0.65rem 0.85rem;
+  }
+}

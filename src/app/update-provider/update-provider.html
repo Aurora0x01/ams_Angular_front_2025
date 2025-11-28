@@ -1,22 +1,57 @@
-<h2 align="center">Mise à jour d'un provider</h2>
-<ng-container *ngIf="provider | async as provider">
-  <div class="form-group">
-    <label for="idProvider">ID</label>
-    <input type="number" class="form-control" [(ngModel)]="idProvider" id="idProvider" disabled>
-  </div>
-<div class="form-group">
-    <label for="providerName">Provider Name</label>
-    <input type="text" [(ngModel)]="providerName" class="form-control" id="providerName" aria-describedby="emailHelp">
-  </div>
+<div class="update-provider-container">
+  <h2 class="update-provider-title">Mise à jour d'un provider</h2>
 
-  <div class="form-group">
-    <label for="providerEmail">Provider Email</label>
-    <input type="email" [(ngModel)]="providerEmail" class="form-control" id="providerEmail" aria-describedby="emailHelp">
-  </div>
+  <ng-container *ngIf="provider | async as provider">
+    <div class="update-provider-form">
+      <div class="update-form-group">
+        <label for="idProvider" class="update-form-label">ID</label>
+        <input
+          type="number"
+          class="update-form-control"
+          [(ngModel)]="idProvider"
+          id="idProvider"
+          disabled
+        >
+      </div>
 
-  <div class="form-group">
-    <label for="providerAddress">Provider Address</label>
-    <input type="text" [(ngModel)]="providerAddress" class="form-control" id="providerAddress">
-  </div>
-<button class="btn btn-success" (click)="updateProvider()">Mettre à jour</button>
+      <div class="update-form-group">
+        <label for="providerName" class="update-form-label">Provider Name</label>
+        <input
+          type="text"
+          [(ngModel)]="providerName"
+          class="update-form-control"
+          id="providerName"
+          aria-describedby="emailHelp"
+          required
+        >
+      </div>
+
+      <div class="update-form-group">
+        <label for="providerEmail" class="update-form-label">Provider Email</label>
+        <input
+          type="email"
+          [(ngModel)]="providerEmail"
+          class="update-form-control"
+          id="providerEmail"
+          aria-describedby="emailHelp"
+          required
+        >
+      </div>
+
+      <div class="update-form-group">
+        <label for="providerAddress" class="update-form-label">Provider Address</label>
+        <input
+          type="text"
+          [(ngModel)]="providerAddress"
+          class="update-form-control"
+          id="providerAddress"
+          required
+        >
+      </div>
+
+      <button class="update-provider-btn" (click)="updateProvider()">
+        Mettre à jour
+      </button>
+    </div>
   </ng-container>
+</div>

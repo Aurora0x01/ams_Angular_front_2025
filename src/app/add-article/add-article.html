@@ -1,24 +1,29 @@
-<h2 align="center">Ajouter nouvel article</h2>
+<div class="form-container">
+  <h2 class="form-title">Ajouter nouvel article</h2>
 
-<form #myform="ngForm" (ngSubmit)="createArticle(myform.value)">
+  <form #myform="ngForm" (ngSubmit)="createArticle(myform.value)" class="article-form">
     <div class="form-group">
-        <label for="ArticleLabel">Article Label </label>
-        <input ngModel name="label" size="20" type="text" class="form-control" id="ArticleLabel" />
-    </div>
-    <div class="form-group">
-        <label for="ArticleProvider">Choisir le Provider </label>
-        <select ngModel name="idProvider"  class="form-control">
-            <option *ngFor="let provider of providers" value="{{provider.id}}">{{provider.name}}</option>
-        </select>
+      <label for="ArticleLabel" class="form-label">Article Label</label>
+      <input ngModel name="label" size="20" type="text" class="form-control" id="ArticleLabel" />
     </div>
 
     <div class="form-group">
-        <label for="ArticlePrice">Article Price </label>
-        <input ngModel name="price" size="20" type="text" class="form-control" id="ArticlePrice" />
+      <label for="ArticleProvider" class="form-label">Choisir le Provider</label>
+      <select ngModel name="idProvider" class="form-control">
+        <option *ngFor="let provider of providers" value="{{provider.id}}">{{provider.name}}</option>
+      </select>
     </div>
+
+    <div class="form-group">
+      <label for="ArticlePrice" class="form-label">Article Price</label>
+      <input ngModel name="price" size="20" type="text" class="form-control" id="ArticlePrice" />
+    </div>
+
     <!-- <div class="form-group">
-        <label for="ArticlePicture">Article Picturee </label>
-        <input ngModel name="picture" size="20" type="text" class="form-control" id="ArticlePicture" />
+      <label for="ArticlePicture" class="form-label">Article Picture</label>
+      <input ngModel name="picture" size="20" type="text" class="form-control" id="ArticlePicture" />
     </div> -->
-    <button class="btn btn-primary">Ajouter</button>
-</form>
+
+    <button class="submit-btn">Ajouter</button>
+  </form>
+</div>

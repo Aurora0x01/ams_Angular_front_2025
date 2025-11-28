@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 export class Article {
    constructor(public http:HttpClient) //injection de dépendence
   {
-    
+
   }
    getArticles(){
     return this.http.get(environment.baseUrl +"articles/");
@@ -20,4 +20,11 @@ export class Article {
    addArticle(article: any, idProvider:number): Observable<any> {
     return this.http.post<any>(environment.baseUrl +"articles/" + idProvider, article);
   }
+    getArticleById(id:any){
+    return this.http.get(environment.baseUrl +"articles/"+id);
+   }
+  updateArticle(article:any){
+    return this.http.post(environment.baseUrl +"articles/",article);
+  }
+
 }

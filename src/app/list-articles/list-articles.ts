@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 })
 export class ListArticles implements OnInit {
 public articles = new BehaviorSubject<any | null>(null);
-  
+
 
   constructor(private articleService: Article, private router:Router )
   {}
@@ -19,7 +19,7 @@ public articles = new BehaviorSubject<any | null>(null);
   ngOnInit(): void {
 
     this.loadArticles();
-    
+
   }
   deleteArticle(id:any){
 
@@ -47,5 +47,8 @@ public articles = new BehaviorSubject<any | null>(null);
   }
  navigateAddArticle(){
     this.router.navigate(['addArticle']);
+  }
+updateArticle(id:any){
+    this.router.navigate(['updateArticle', id]);
   }
 }

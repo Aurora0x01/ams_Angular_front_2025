@@ -1,10 +1,13 @@
-<h1 align="center">Liste des Articles</h1>
+<div class="articles-container">
+  <h1 class="page-title">Liste des Articles</h1>
 
-<button class="btn btn-success" (click)="navigateAddArticle()">Ajouter</button>
-<br/>
+  <button class="btn btn-success add-btn" (click)="navigateAddArticle()">Ajouter</button>
 
-<ng-container *ngIf="articles| async as articles">
-  <table align="center" *ngIf="articles.length > 0; else noArticles" border="2" align="center" class="table">
+  <br/>
+
+  <ng-container *ngIf="articles| async as articles">
+    <table *ngIf="articles.length > 0; else noArticles" class="articles-table">
+      <thead>
       <tr>
         <th>ID</th>
         <th>Libelle</th>
@@ -13,22 +16,25 @@
         <th>Supprimer</th>
         <th>Mise à jour</th>
       </tr>
-    <tbody>
+      </thead>
+      <tbody>
       <tr *ngFor="let article of articles">
         <td>{{ article.id}}</td>
         <td>{{ article.libelle}}</td>
-         <td>{{ article.price}}</td>
+        <td>{{ article.price}}</td>
         <td>{{ article.provider.name}}</td>
-    
-        <td><a class="btn btn-danger" (click)="deleteArticle(article.id)">Delete</a></td>
-         <td><a class="btn btn-warning" >Update</a></td>
+        <td>
+          <button class="btn btn-danger action-btn" (click)="deleteArticle(article.id)">Delete</button>
+        </td>
+        <td>
+          <button class="btn btn-warning action-btn" (click)="updateArticle(article.id)">Update</button>
+        </td>
       </tr>
-    </tbody>
-  </table>
-</ng-container>
+      </tbody>
+    </table>
+  </ng-container>
 
-<!-- Message si aucun fournisseur trouvé -->
-<ng-template #noArticles>
-  <p style="text-align: center;">Aucun article trouvé.</p>
-</ng-template>
-
+  <ng-template #noArticles>
+    <p class="no-articles">Aucun article trouvé.</p>
+  </ng-template>
+</div>

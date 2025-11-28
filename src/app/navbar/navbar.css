@@ -1,0 +1,79 @@
+/* Clean Modern Navbar */
+.navbar-modern {
+  background: #ffffff !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  padding: 1rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.navbar-modern .navbar-brand {
+  color: #1f2937 !important;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;
+}
+
+.navbar-modern .nav-link {
+  color: #6b7280 !important;
+  font-weight: 500;
+  margin: 0 6px;
+  padding: 10px 20px !important;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.navbar-modern .nav-link:hover {
+  color: #374151 !important;
+  background-color: #f9fafb;
+  border-color: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+.navbar-modern .nav-link.active {
+  background-color: #55af06;
+  color: white !important;
+  border-color: #1d4200;
+  box-shadow: 0 2px 8px rgb(46, 99, 0);
+}
+
+.navbar-modern .navbar-toggler {
+  border: 1px solid #e5e7eb;
+  padding: 6px 10px;
+}
+
+.navbar-modern .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2855, 65, 81, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Smooth transitions for all interactive elements */
+.navbar * {
+  transition: all 0.2s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    margin-top: 1rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+  }
+
+  .nav-link {
+    margin: 4px 0 !important;
+    text-align: center;
+    border: 1px solid #f3f4f6;
+  }
+}
+
+/* Router outlet styling */
+router-outlet + * {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
