@@ -8,39 +8,67 @@ import { UpdateProvider } from './update-provider/update-provider';
 import { ListArticles } from './list-articles/list-articles';
 import { AddArticle } from './add-article/add-article';
 import {UpdateArticle} from './update-article/update-article';
+import {Login} from './login/login';
+import {Logout} from './logout/logout';
+import {Signup} from './signup/signup';
+import {AuthGuard} from './services/auth-guard';
 
 const routes: Routes = [
   {
     path:"listProviders",
-    component:ListProviders
+    component:ListProviders,
+    canActivate:[AuthGuard]
   },
   {
     path:"addProvider",
-    component:AddProvider
+    component:AddProvider,
+    canActivate:[AuthGuard]
   },
   {
     path:"updateProvider/:id",
-    component:UpdateProvider
+    component:UpdateProvider,
+    canActivate:[AuthGuard]
   },
   {
     path:"updateArticle/:id",
-    component:UpdateArticle
+    component:UpdateArticle,
+    canActivate:[AuthGuard]
   },
   {
     path:"home",
     component:Home
   },
+  {
+    path:"",
+    component:Login
+  },
+  {
+    path:"login",
+    component:Login
+  },
+  {
+    path:"logout",
+    component:Logout,
+    canActivate:[AuthGuard]
+  },
+  {
+    path:"signup",
+    component:Signup
+  },
+
    {
     path:"contact",
     component:Contact
   },
   {
     path:"listArticles",
-    component:ListArticles
+    component:ListArticles,
+    canActivate:[AuthGuard]
   },
   {
     path:"addArticle",
-    component:AddArticle
+    component:AddArticle,
+    canActivate:[AuthGuard]
   }
 ];
 

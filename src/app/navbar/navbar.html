@@ -7,16 +7,25 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item">
-          <a class="nav-link" routerLink="/listProviders" routerLinkActive="active">Providers</a>
+          <a class="nav-link" routerLink="/listProviders"  *ngIf="authentificationservice.isUserLoggedIn()">Providers</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/addProvider" routerLinkActive="active">Add Provider</a>
+          <a class="nav-link" routerLink="/addProvider" *ngIf="authentificationservice.isUserLoggedIn()">Add Provider</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/listArticles" routerLinkActive="active">Articles</a>
+          <a class="nav-link" routerLink="/listArticles" *ngIf="authentificationservice.isUserLoggedIn()">Articles</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/addArticle" routerLinkActive="active">Add Article</a>
+          <a class="nav-link" routerLink="/addArticle" *ngIf="authentificationservice.isUserLoggedIn()">Add Article</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/login" *ngIf="!authentificationservice.isUserLoggedIn()">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/logout" *ngIf="authentificationservice.isUserLoggedIn()">Logout</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/signup" *ngIf="!authentificationservice.isUserLoggedIn()">SignUp</a>
         </li>
       </ul>
     </div>

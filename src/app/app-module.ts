@@ -10,7 +10,7 @@ import { BeginWithDrPipe } from './pipes/begin-with-dr-pipe';
 import { ListEtudiants } from './list-etudiants/list-etudiants';
 import { ListeEmployers } from './liste-employers/liste-employers';
 import { BeginWithUpper2Pipe } from './pipes/begin-with-upper2-pipe';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import {HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
 import { Users } from './users/users';
 import { Navbar } from './navbar/navbar';
 import { ListProviders } from './list-providers/list-providers';
@@ -20,6 +20,10 @@ import { UpdateProvider } from './update-provider/update-provider';
 import { ListArticles } from './list-articles/list-articles';
 import { AddArticle } from './add-article/add-article';
 import { UpdateArticle } from './update-article/update-article';
+import { Login } from './login/login';
+import { Logout } from './logout/logout';
+import { Signup } from './signup/signup';
+import {TokenInterceptor} from './services/token-interceptor';
 
 @NgModule({
   declarations: [
@@ -39,14 +43,21 @@ import { UpdateArticle } from './update-article/update-article';
     ListArticles,
     AddArticle,
 
-    UpdateArticle
+    UpdateArticle,
+      Login,
+      Logout,
+      Signup
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule
   ],
-  providers: [
+  providers: [{
+    provide: HTTP_INTERCEPTORS,
+    useClass : TokenInterceptor,
+    multi: true
+  },
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideHttpClient(withInterceptorsFromDi())

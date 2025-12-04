@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import {Authentification} from '../services/authentification';
 
 @Component({
   selector: 'app-navbar',
@@ -7,5 +8,6 @@ import { Component } from '@angular/core';
   styleUrl: './navbar.css'
 })
 export class Navbar {
-
+constructor(protected authentificationservice: Authentification) {
+}
 }
