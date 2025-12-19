@@ -12,6 +12,7 @@
         <th>ID</th>
         <th>Name</th>
         <th>Email</th>
+        <th>Logo</th>
         <th>Address</th>
         <th>Supprimer</th>
         <th>Mise à jour</th>
@@ -22,6 +23,9 @@
         <td>{{ provider.id}}</td>
         <td>{{ provider.name}}</td>
         <td>{{ provider.email}}</td>
+        <td style="text-align: center;">
+          <img src="{{urlUpload}}/{{provider.logo}}" width="20%" style="display: block; margin: auto;" />
+        </td>
         <td>{{ provider.address}}</td>
         <td>
           <button class="btn btn-danger action-btn" (click)="deleteProvider(provider.id)">Delete</button>

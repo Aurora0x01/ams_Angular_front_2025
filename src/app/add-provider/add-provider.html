@@ -29,7 +29,10 @@
         required
       >
     </div>
-
+    <div class="form-group">
+      <label for="providerImage">Provider Logo </label>
+      <input ngModel name="providerImage" class="form-control" placeholder="Image" type="file" (change)="onFileChanged($event)">
+    </div>
     <div class="provider-form-group">
       <label for="providerAddress" class="provider-form-label">Provider Address</label>
       <input

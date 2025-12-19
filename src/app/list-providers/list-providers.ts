@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Provider } from '../services/provider';
 import { Router } from '@angular/router';
+import {environment} from '../../environments/environment.development';
 
 @Component({
   selector: 'app-list-providers',
@@ -12,7 +13,7 @@ import { Router } from '@angular/router';
 export class ListProviders implements OnInit{
 
   public providers = new BehaviorSubject<any | null>(null);
-  
+  public urlUpload = environment.urlUploadImage;
 
   constructor(private providerService: Provider, private router:Router )
   {}
@@ -20,13 +21,13 @@ export class ListProviders implements OnInit{
   ngOnInit(): void {
 
     this.loadProviders();
-    
+
   }
 
   deleteProvider(id:any){
     this.providerService.deleteProvider(id).subscribe({
       next: (data: any) => {
-      this.loadProviders();
+        this.loadProviders();
       },
       error: (err) => {
         console.error('Problème de suppression du provider', err);
